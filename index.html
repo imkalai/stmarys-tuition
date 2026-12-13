@@ -3,135 +3,311 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>St. Mary's Tuition Centre</title>
-<meta name="claude:search" content="A bilingual English and Tamil information page for a maths tuition centre, opened by scanning a QR code. Shows the poster, classes offered, morning and evening timings, call and WhatsApp buttons, and the address with a button for directions. Watercolour look in red, navy and soft teal, like a printed flyer.">
+<title>St. Mary's Tuition Centre · Maths 1st–12th · Pudukkottai</title>
+<meta name="description" content="Maths tuition for 1st to 12th standard, Matric, State Board and CBSE students. Morning 6:00–7:30 am (11th & 12th), evening 5:30–8:30 pm. EVR Maniyammai Nagar, Pudukkottai. Call or WhatsApp 73730 54748.">
+<meta name="theme-color" content="#1d3a8a">
+<meta property="og:title" content="St. Mary's Tuition Centre">
+<meta property="og:description" content="Maths tuition, 1st to 12th standard · Pudukkottai · 73730 54748">
+<meta property="og:image" content="girl.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Mukta+Malar:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#10202a);--card:light-dark(#ffffff,#172d3a);--ink:light-dark(#1c2230,#eef1f4);--soft:light-dark(#5b6472,#a9b6c2);--red:light-dark(#b3202a,#ff6b6b);--navy:light-dark(#1d3a8a,#8fb0ff);--wash:light-dark(#d9eef0,#1b3a47);--gold:light-dark(#fbeec2,#3d3518)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--navy:#1d3a8a;--red:#b3202a;--yellow:#f5c84c;--green:#167a46;--ink:#1c2230;--soft:#5b6472;--line:#e3dccd;--paper:#fffdf6}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Mukta Malar",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;line-height:1.05;margin:0}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px}
-.ta{display:block;color:var(--soft);font-size:.92em}
+html,body{margin:0;height:100%}
+body{background:#e9edf3;color:var(--ink);font:16px/1.5 "Mukta Malar",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background-color:var(--paper);background-image:linear-gradient(#e6eef6 1px,transparent 1px),linear-gradient(90deg,#e6eef6 1px,transparent 1px);background-size:22px 22px;box-shadow:0 0 40px rgba(0,0,0,.08)}
+h1,h2,.disp{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-weight:800;margin:0}
 a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#fff;border-bottom:1px solid #ece6d8}
+.brand{font-family:"Baloo Thambi 2",sans-serif;font-weight:800;font-size:19px;color:var(--red);line-height:1.1;text-decoration:none}
+.brand small{display:block;font-size:12px;color:var(--navy);font-weight:600}
+.lang{display:flex;background:#efe9dc;border-radius:999px;padding:3px}
+.lang button{border:0;border-radius:999px;padding:4px 12px;min-height:36px;font-weight:700;font-size:14px;background:transparent}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff}
+
+main{flex:1;padding-bottom:84px}
+.pad{padding:16px;display:flex;flex-direction:column;gap:14px}
+.title{font-size:28px;line-height:1.1;color:var(--navy)}
+.label{font-weight:700;font-size:14px;color:var(--soft)}
+.card{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 3px 12px rgba(0,0,0,.07)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;text-decoration:none;font-weight:700;color:#fff;border:0;padding:8px 12px;text-align:center;line-height:1.2}
+.btn svg{flex:none}
+.red{background:var(--red)}.green{background:var(--green)}.navy{background:var(--navy)}
+.outline{background:#fff;border:2px solid var(--red);color:var(--red)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chips{display:grid;gap:6px}
+.chip{min-height:46px;border-radius:10px;font-weight:700;border:2px solid var(--line);background:#fff;padding:0 6px;font-size:15px;transition:background .15s}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-top:1px solid #ece6d8;padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;text-decoration:none;font-size:12px;font-weight:700;color:var(--soft)}
+nav a[aria-current=page]{color:var(--red)}
 </style>
 </head>
 <body>
+<div class="app">
 
-<style>
-header{background:linear-gradient(160deg,var(--wash),var(--bg) 70%);padding:22px 0 8px}
-header h1{color:var(--red);font-size:clamp(32px,8vw,46px);font-weight:800}
-header .ta{font-family:"Baloo Thambi 2",sans-serif;font-size:clamp(19px,4.6vw,24px);color:var(--navy);font-weight:600;margin-top:4px}
-.hero{margin:16px 0 0;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgb(0 0 0/.12)}
-.hero img{display:block;width:100%;height:auto}
-.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0 4px}
-.cta a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;border-radius:12px;text-decoration:none;font-weight:700;color:#fff;padding:8px;text-align:center;line-height:1.2}
-.cta a small{font-weight:600;opacity:.9;font-size:14px}
-.call{background:#b3202a}.wa{background:#167a46}
-.num{text-align:center;color:var(--soft);font-size:15px;margin:6px 0 0}
-</style>
 <header>
-  <div class="wrap">
-    <h1>St. Mary's Tuition Centre</h1>
-    <span class="ta">செயின்ட் மேரிஸ் டியூஷன் சென்டர்</span>
-    <div class="hero"><img src="poster.jpg" alt="St. Mary's Tuition Centre poster: Maths classes for 1st to 12th standard, Matric, State Board and CBSE" width="960" height="960"></div>
-    <div class="cta">
-      <a class="call" href="tel:+917373054748">Call now<small>அழைக்க</small></a>
-      <a class="wa" href="https://wa.me/917373054748?text=Hello%2C%20I%20would%20like%20to%20know%20about%20maths%20tuition%20classes.">WhatsApp<small>வாட்ஸ்அப்</small></a>
-    </div>
-    <p class="num">Phone / தொலைபேசி: <strong>73730 54748</strong></p>
+  <a class="brand" href="#home">St. Mary's<small>Tuition Centre</small></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="ta" aria-pressed="false">தமிழ்</button>
   </div>
 </header>
 
+<main>
+
+<!-- HOME -->
 <style>
-section{padding:26px 0 4px}
-section h2{color:var(--navy);font-size:clamp(26px,6vw,32px);font-weight:800}
-section h2 .ta{font-size:.62em;font-weight:600;margin-top:2px}
-.card{background:var(--card);border-radius:14px;padding:16px 18px;margin-top:12px;box-shadow:0 2px 10px rgb(0 0 0/.06)}
-.big{font-family:"Baloo Thambi 2",sans-serif;font-size:clamp(28px,7vw,38px);color:var(--red);font-weight:800;line-height:1.1}
+.hero{position:relative;height:300px;background:var(--navy);overflow:hidden}
+.doodles{position:absolute;inset:0;font-family:Georgia,serif;font-style:italic;color:rgba(255,255,255,.11);font-size:20px;line-height:1;pointer-events:none}
+.doodles span{position:absolute}
+.hero-text{position:absolute;left:16px;top:16px;width:calc(100% - 200px);max-width:240px;display:flex;flex-direction:column;gap:10px}
+.status{display:flex;align-items:center;gap:6px;align-self:flex-start;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;line-height:1.3}
+.status i{width:8px;height:8px;border-radius:50%;flex:none;background:#8a9bc4}
+.status.live i{background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.25)}
+.hero h1{font-size:40px;line-height:.95;color:#fff}
+.hero h1 span{display:block;color:var(--yellow)}
+.std{display:flex;align-items:baseline;gap:6px}
+.std b{font-family:"Baloo Thambi 2",sans-serif;font-weight:800;font-size:50px;line-height:.9;color:#fff;border-bottom:5px solid var(--red);padding-bottom:2px}
+.std span{font-weight:700;font-size:15px;color:#c9d5f5}
+.photo{position:absolute;right:4px;bottom:0;width:172px;height:268px}
+.photo::before{content:"";position:absolute;inset:0 0 0 22px;background:var(--yellow);border-radius:999px 999px 0 0}
+.photo img{position:absolute;left:0;bottom:0;width:162px;height:258px;object-fit:cover;object-position:50% 12%;border-radius:999px 999px 0 0;border:4px solid #fff;border-bottom:0}
+.sticker{position:absolute;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-style:italic;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags span{background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:999px;padding:2px 14px;font-weight:700;font-size:15px}
+.ticket{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 3px 12px rgba(0,0,0,.07);border-top:6px solid var(--yellow)}
+.ticket.eve{border-top-color:var(--navy)}
+.ticket .t{font-family:"Baloo Thambi 2",sans-serif;font-weight:800;font-size:23px;line-height:1.1}
+.ticket .t small{font-size:14px}
+.ticket .f{border-top:2px dashed var(--line);margin-top:6px;padding-top:4px;font-size:13px;font-weight:700;color:var(--red)}
+.ticket.eve .f{color:var(--navy)}
+.find{display:flex;justify-content:space-between;align-items:center;background:#fff4cf;border:2px dashed var(--yellow);text-decoration:none;border-radius:14px;padding:12px 14px;font-weight:700}
+.find b{color:var(--red);font-size:22px;line-height:1}
+.addr{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--soft);text-align:center}
 </style>
-<section>
-  <div class="wrap">
-    <h2>Classes <span class="ta">வகுப்புகள்</span></h2>
+<section id="v-home" data-view="home">
+  <div class="hero">
+    <div class="doodles" aria-hidden="true">
+      <span style="top:14px;right:140px">a² + b² = c²</span>
+      <span style="top:122px;left:150px;font-size:34px">∫</span>
+      <span style="top:252px;left:16px">y = mx + c</span>
+      <span style="top:206px;left:140px;font-size:26px">÷</span>
+      <span style="top:62px;right:14px;font-size:26px">Σ</span>
+    </div>
+    <div class="hero-text">
+      <div class="status" id="status"><i></i><span id="status-text"></span></div>
+      <h1><span style="display:inline;color:#fff" data-t="h1a">Maths</span><span data-t="h1b">tuition</span></h1>
+      <div class="std"><b>1–12</b><span data-t="std">Std</span></div>
+    </div>
+    <div class="photo">
+      <img src="girl.jpg" alt="Smiling student holding books" width="574" height="980">
+      <div class="sticker" aria-hidden="true" style="top:14px;left:-16px;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;font-size:22px;transform:rotate(-10deg)">π</div>
+      <div class="sticker" aria-hidden="true" style="top:124px;left:-22px;padding:2px 10px;border-radius:8px;background:#fff;color:var(--navy);font-size:17px;transform:rotate(-6deg)">x²</div>
+    </div>
+  </div>
+  <div class="pad">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div class="label" data-t="mathsFor">Maths for students of</div>
+      <div class="tags"><span>Matric</span><span>State Board</span><span>CBSE</span></div>
+    </div>
+    <div class="row2">
+      <div class="ticket"><div class="label" data-t="morning">Morning</div><div class="t">6:00–7:30<small> am</small></div><div class="f" data-t="mornFor">11th &amp; 12th only</div></div>
+      <div class="ticket eve"><div class="label" data-t="evening">Evening</div><div class="t">5:30–8:30<small> pm</small></div><div class="f" data-t="eveFor">All classes</div></div>
+    </div>
+    <div class="row2">
+      <a class="btn red" href="tel:+917373054748"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-t="call">Call</span></a>
+      <a class="btn green" href="https://wa.me/917373054748"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a>
+    </div>
+    <a class="find" href="#batch"><span data-t="findCta">Find your child's batch</span><b aria-hidden="true">→</b></a>
+    <a class="addr" href="#map" style="text-decoration:none"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#b3202a" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-t="addrShort">EVR Maniyammai Nagar, Pudukkottai</span></a>
+  </div>
+</section>
+
+<!-- BATCH -->
+<style>
+.result{background:#fbeec2;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.slot{display:flex;justify-content:space-between;gap:8px;background:#fff;border-radius:8px;padding:8px 12px;font-weight:700}
+.slot span:first-child{color:var(--navy)}.slot span:last-child{color:var(--red)}
+</style>
+<section id="v-batch" data-view="batch" hidden>
+  <div class="pad">
+    <h1 class="title" data-t="find">Find your batch</h1>
+    <div class="label" data-t="pickClass">Which class is your child in?</div>
+    <div class="chips" id="class-chips" style="grid-template-columns:repeat(6,minmax(0,1fr))"></div>
+    <div class="label" data-t="pickBoard">Board</div>
+    <div class="chips" id="board-chips" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+    <div class="result" id="result">
+      <div id="result-title" style="font-weight:700"></div>
+      <div id="slots" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div style="font-size:13px;color:var(--soft)" data-t="mathsAll">Maths for Matric, State Board and CBSE students.</div>
+    </div>
+    <div class="result" id="result-empty" style="background:#fff;border:2px dashed var(--line);color:var(--soft);text-align:center" data-t="hint">Tap a class to see its batch timings</div>
+    <a class="btn red" href="#enquire" data-t="enquireBatch">Enquire for this batch</a>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="v-map" data-view="map" hidden>
+  <div class="pad">
+    <h1 class="title" data-t="mapTitle">How to reach us</h1>
+    <iframe id="gmap" title="Map: St. Mary's Tuition Centre" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:340px;border:0;border-radius:14px;background:#e4e8ea;box-shadow:0 3px 12px rgba(0,0,0,.07)" data-src="https://maps.google.com/maps?q=4335%2C%2018%2F1%2C%20EVR%20Maniyammai%20Nagar%2C%20Pudukkottai%2C%20Tamil%20Nadu&z=16&output=embed"></iframe>
     <div class="card">
-      <div class="big">1st to 12th Standard</div>
-      <span class="ta">1 முதல் 12 ஆம் வகுப்பு வரை</span>
-      <p style="margin:10px 0 0;font-weight:700">Maths for Matric, State Board and CBSE students</p>
-      <span class="ta">மெட்ரிக், மாநில பாடத்திட்டம் மற்றும் CBSE மாணவர்களுக்கான கணிதம்</span>
+      <div style="font-weight:700;line-height:1.35" data-t="addr">4335, 18/1, EVR Maniyammai Nagar, Pudukkottai</div>
+      <div style="font-size:14px;color:var(--soft);margin-top:4px" data-t="hours">Classes: 6:00 – 7:30 am (11th &amp; 12th) · 5:30 – 8:30 pm</div>
+    </div>
+    <div class="row2">
+      <a class="btn navy" href="https://www.google.com/maps/dir/?api=1&destination=4335%2C%2018%2F1%2C%20EVR%20Maniyammai%20Nagar%2C%20Pudukkottai%2C%20Tamil%20Nadu" data-t="dir">Get directions</a>
+      <a class="btn outline" href="tel:+917373054748" data-t="call">Call</a>
     </div>
   </div>
 </section>
 
+<!-- ENQUIRE -->
 <style>
-.times{display:grid;gap:10px;margin-top:12px}
-.slot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--card);border-radius:14px;padding:14px 18px;box-shadow:0 2px 10px rgb(0 0 0/.06)}
-.slot b{font-family:"Baloo Thambi 2",sans-serif;font-size:22px;color:var(--navy);grid-row:span 2}
-.slot .t{font-size:clamp(20px,5vw,24px);font-weight:700;color:var(--red)}
-.slot .n{font-size:15px;color:var(--soft)}
-.tag{display:inline-block;background:var(--gold);color:var(--ink);border-radius:6px;padding:0 8px;font-size:14px;font-weight:600}
+.field{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.field input,.field select{min-height:48px;padding:0 12px;font-size:16px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.bubble{background:#dcf8c6;border-radius:12px 12px 12px 2px;padding:10px 14px;white-space:pre-line;font-size:15px;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.1)}
 </style>
-<section>
-  <div class="wrap">
-    <h2>Timings <span class="ta">நேரம்</span></h2>
-    <div class="times">
-      <div class="slot">
-        <b>Morning<span class="ta" style="font-size:15px">காலை</span></b>
-        <div class="t">6:00 – 7:30 am</div>
-        <div class="n"><span class="tag">11th &amp; 12th only</span> · 11 &amp; 12 ஆம் வகுப்பு மட்டும்</div>
-      </div>
-      <div class="slot">
-        <b>Evening<span class="ta" style="font-size:15px">மாலை</span></b>
-        <div class="t">5:30 – 8:30 pm</div>
-        <div class="n">All classes · அனைத்து வகுப்புகளுக்கும்</div>
-      </div>
+<section id="v-enquire" data-view="enquire" hidden>
+  <form class="pad" id="enq" novalidate>
+    <h1 class="title" data-t="enqTitle">Enquire on WhatsApp</h1>
+    <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px">
+      <label class="field"><span data-t="name">Student's name</span><input id="f-name" autocomplete="off" placeholder="Priya"></label>
+      <label class="field"><span data-t="cls">Class</span><select id="f-cls"></select></label>
     </div>
-  </div>
+    <div class="field"><span data-t="pickBoard">Board</span><div class="chips" id="enq-boards" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div></div>
+    <div class="field"><span data-t="batch">Preferred batch</span><div class="chips" id="enq-batch" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+      <div id="morn-note" style="font-size:13px;font-weight:400;color:var(--soft)" data-t="mornNote">Morning batch is for 11th &amp; 12th only.</div></div>
+    <div><div class="label" style="margin-bottom:4px" data-t="preview">Message preview</div><div class="bubble" id="msg"></div></div>
+    <a class="btn green" id="send" href="https://wa.me/917373054748"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span data-t="send">Send on WhatsApp</span></a>
+    <a href="tel:+917373054748" style="text-align:center;font-weight:700;color:var(--navy)"><span data-t="orCall">Or call</span> 73730 54748</a>
+  </form>
 </section>
 
-<style>
-.loc{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start}
-.pin{width:48px;height:48px;border-radius:50%;background:var(--wash);display:grid;place-items:center}
-.addr{font-weight:700;font-size:18px;line-height:1.35}
-.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
-.btns a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;border-radius:12px;text-decoration:none;font-weight:700;text-align:center;line-height:1.2;padding:8px}
-.btns a small{font-weight:600;font-size:14px;opacity:.85}
-.dir{background:var(--navy);color:var(--bg)}
-.map{border:2px solid var(--navy);color:var(--navy)}
-.gmap{display:block;width:100%;height:280px;border:0;border-radius:12px;margin-top:14px;background:var(--wash)}
-</style>
-<section>
-  <div class="wrap">
-    <h2>Location <span class="ta">இருப்பிடம்</span></h2>
-    <div class="card">
-      <div class="loc">
-        <div class="pin"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#b3202a" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div>
-        <div>
-          <div class="addr">4335, 18/1, EVR Maniyammai Nagar, Pudukkottai</div>
-          <span class="ta">4335, 18/1, ஈ.வெ.ரா மணியம்மை நகர், புதுக்கோட்டை</span>
-        </div>
-      </div>
-      <iframe class="gmap" title="Map: St. Mary's Tuition Centre" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=4335%2C%2018%2F1%2C%20EVR%20Maniyammai%20Nagar%2C%20Pudukkottai%2C%20Tamil%20Nadu&amp;z=16&amp;output=embed"></iframe>
-      <div class="btns">
-        <a class="dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=4335%2C%2018%2F1%2C%20EVR%20Maniyammai%20Nagar%2C%20Pudukkottai%2C%20Tamil%20Nadu">Get directions<small>வழி காட்டுதல்</small></a>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=4335%2C%2018%2F1%2C%20EVR%20Maniyammai%20Nagar%2C%20Pudukkottai%2C%20Tamil%20Nadu">Open in Maps<small>வரைபடத்தில் பார்க்க</small></a>
-      </div>
-    </div>
-  </div>
-</section>
+</main>
 
-<style>
-footer{margin-top:30px;padding:22px 0 30px;background:var(--wash);text-align:center}
-footer p{margin:0;font-weight:700;color:var(--red);font-family:"Baloo Thambi 2",sans-serif;font-size:22px}
-</style>
-<footer>
-  <div class="wrap">
-    <p>St. Mary's Tuition Centre · செயின்ட் மேரிஸ் டியூஷன் சென்டர்</p>
-    <span class="ta">Call or WhatsApp 73730 54748 · அழைக்கவும் அல்லது வாட்ஸ்அப் செய்யவும்</span>
-  </div>
-</footer>
+<nav aria-label="Sections">
+  <a href="#home" data-nav="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="navHome">Home</span></a>
+  <a href="#batch" data-nav="batch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="navBatch">Batch</span></a>
+  <a href="#map" data-nav="map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7.6 7-13a7 7 0 0 0-14 0c0 5.4 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-t="navMap">Map</span></a>
+  <a href="#enquire" data-nav="enquire"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span data-t="navEnq">Enquire</span></a>
+</nav>
+</div>
 
+<script>
+{
+const T = {
+  en: { h1a:'Maths', h1b:'tuition', std:'Std', mathsFor:'Maths for students of', morning:'Morning', evening:'Evening', mornFor:'11th & 12th only', eveFor:'All classes', call:'Call', findCta:"Find your child's batch", addrShort:'EVR Maniyammai Nagar, Pudukkottai',
+        find:'Find your batch', pickClass:'Which class is your child in?', pickBoard:'Board', mathsAll:'Maths for Matric, State Board and CBSE students.', hint:'Tap a class to see its batch timings', enquireBatch:'Enquire for this batch', clsWord:'Class',
+        mapTitle:'How to reach us', addr:'4335, 18/1, EVR Maniyammai Nagar, Pudukkottai', hours:'Classes: 6:00 – 7:30 am (11th & 12th) · 5:30 – 8:30 pm', dir:'Get directions',
+        enqTitle:'Enquire on WhatsApp', name:"Student's name", cls:'Class', batch:'Preferred batch', mornNote:'Morning batch is for 11th & 12th only.', preview:'Message preview', send:'Send on WhatsApp', orCall:'Or call',
+        navHome:'Home', navBatch:'Batch', navMap:'Map', navEnq:'Enquire', open:'Open now · till', next:'Next class', boards:['Matric','State Board','CBSE'], mBtn:'Morning 6:00 am', eBtn:'Evening 5:30 pm' },
+  ta: { h1a:'கணித', h1b:'டியூஷன்', std:'வகுப்பு', mathsFor:'கணிதம் — பாடத்திட்டங்கள்', morning:'காலை', evening:'மாலை', mornFor:'11 & 12 மட்டும்', eveFor:'அனைத்து வகுப்புகள்', call:'அழைக்க', findCta:'உங்கள் குழந்தையின் வகுப்பு நேரம்', addrShort:'ஈ.வெ.ரா மணியம்மை நகர், புதுக்கோட்டை',
+        find:'உங்கள் வகுப்பு நேரம்', pickClass:'உங்கள் குழந்தை எந்த வகுப்பு?', pickBoard:'பாடத்திட்டம்', mathsAll:'மெட்ரிக், மாநில பாடத்திட்டம், CBSE மாணவர்களுக்கு கணிதம்.', hint:'நேரத்தைப் பார்க்க வகுப்பைத் தேர்ந்தெடுக்கவும்', enquireBatch:'இந்த வகுப்புக்கு விசாரிக்க', clsWord:'வகுப்பு',
+        mapTitle:'எப்படி வருவது', addr:'4335, 18/1, ஈ.வெ.ரா மணியம்மை நகர், புதுக்கோட்டை', hours:'வகுப்புகள்: காலை 6:00 – 7:30 (11 & 12) · மாலை 5:30 – 8:30', dir:'வழி காட்டுதல்',
+        enqTitle:'வாட்ஸ்அப்பில் விசாரிக்க', name:'மாணவர் பெயர்', cls:'வகுப்பு', batch:'விருப்பமான நேரம்', mornNote:'காலை வகுப்பு 11 & 12 ஆம் வகுப்புக்கு மட்டும்.', preview:'செய்தி முன்னோட்டம்', send:'வாட்ஸ்அப்பில் அனுப்பு', orCall:'அல்லது அழைக்க',
+        navHome:'முகப்பு', navBatch:'நேரம்', navMap:'வரைபடம்', navEnq:'விசாரிக்க', open:'திறந்துள்ளது · வரை', next:'அடுத்த வகுப்பு', boards:['மெட்ரிக்','மாநில','CBSE'], mBtn:'காலை 6:00', eBtn:'மாலை 5:30' }
+};
+const BOARDS = ['Matric','State Board','CBSE'];
+const st = { lang:'en', cls:null, board:null, batch:'Evening' };
+try { const s = JSON.parse(localStorage.getItem('stmarys') || '{}'); if (s.lang === 'ta') st.lang = 'ta'; } catch (e) {}
+const $ = (id) => document.getElementById(id);
+const t = () => T[st.lang];
+
+function chip(label, on, onClick, disabled) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.textContent = label;
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (disabled) b.disabled = true;
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+function status() {
+  const now = new Date(Date.now() + (new Date().getTimezoneOffset() + 330) * 60000);
+  const m = now.getHours() * 60 + now.getMinutes();
+  let txt, live = false;
+  if (m >= 360 && m < 450) { txt = t().open + ' 7:30 am'; live = true; }
+  else if (m >= 1050 && m < 1230) { txt = t().open + ' 8:30 pm'; live = true; }
+  else txt = t().next + ' ' + (m < 360 || m >= 1230 ? '6:00 am' : '5:30 pm');
+  $('status-text').textContent = txt;
+  $('status').classList.toggle('live', live);
+}
+
+function render() {
+  const L = t();
+  document.documentElement.lang = st.lang;
+  document.querySelectorAll('[data-t]').forEach(el => { const v = L[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === st.lang ? 'true' : 'false'));
+  status();
+
+  // batch finder
+  const cc = $('class-chips'); cc.replaceChildren();
+  for (let n = 1; n <= 12; n++) cc.append(chip(String(n), st.cls === n, () => { st.cls = n; render(); }));
+  const bc = $('board-chips'); bc.replaceChildren();
+  BOARDS.forEach((b, i) => bc.append(chip(L.boards[i], st.board === b, () => { st.board = st.board === b ? null : b; render(); })));
+  const has = st.cls !== null;
+  $('result').hidden = !has; $('result-empty').hidden = has;
+  if (has) {
+    const bi = BOARDS.indexOf(st.board);
+    $('result-title').textContent = L.clsWord + ' ' + st.cls + (bi >= 0 ? ' · ' + L.boards[bi] : '');
+    const slots = st.cls >= 11 ? [[L.morning, '6:00 – 7:30 am'], [L.evening, '5:30 – 8:30 pm']] : [[L.evening, '5:30 – 8:30 pm']];
+    $('slots').replaceChildren(...slots.map(([a, b]) => { const d = document.createElement('div'); d.className = 'slot'; const x = document.createElement('span'); x.textContent = a; const y = document.createElement('span'); y.textContent = b; d.append(x, y); return d; }));
+  }
+
+  // enquiry
+  const sel = $('f-cls');
+  if (!sel.options.length) for (let n = 1; n <= 12; n++) sel.add(new Option(String(n), String(n)));
+  sel.value = String(st.cls || 10);
+  const cls = Number(sel.value), senior = cls >= 11;
+  if (!senior) st.batch = 'Evening';
+  const eb = $('enq-boards'); eb.replaceChildren();
+  BOARDS.forEach((b, i) => eb.append(chip(L.boards[i], st.board === b, () => { st.board = st.board === b ? null : b; render(); })));
+  const bb = $('enq-batch'); bb.replaceChildren(
+    chip(L.mBtn, st.batch === 'Morning', () => { st.batch = 'Morning'; render(); }, !senior),
+    chip(L.eBtn, st.batch === 'Evening', () => { st.batch = 'Evening'; render(); })
+  );
+  $('morn-note').hidden = senior;
+  const name = $('f-name').value.trim();
+  const msg = "Hello St. Mary's Tuition Centre, I would like to enquire about maths tuition." +
+    '\nStudent: ' + (name || '—') +
+    '\nClass: ' + cls + (st.board ? ' · ' + st.board : '') +
+    '\nBatch: ' + (st.batch === 'Morning' ? 'Morning (6:00 – 7:30 am)' : 'Evening (5:30 – 8:30 pm)');
+  $('msg').textContent = msg;
+  $('send').href = 'https://wa.me/917373054748?text=' + encodeURIComponent(msg);
+}
+
+function route() {
+  const v = (location.hash || '#home').slice(1);
+  const view = ['home', 'batch', 'map', 'enquire'].includes(v) ? v : 'home';
+  document.querySelectorAll('[data-view]').forEach(s => s.hidden = s.dataset.view !== view);
+  document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (view === 'map') { const f = $('gmap'); if (!f.src) f.src = f.dataset.src; }
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  st.lang = b.dataset.lang; try { localStorage.setItem('stmarys', JSON.stringify({ lang: st.lang })); } catch (e) {}
+  render();
+}));
+$('f-cls').addEventListener('change', e => { st.cls = Number(e.target.value); render(); });
+$('f-name').addEventListener('input', render);
+$('enq').addEventListener('submit', e => e.preventDefault());
+window.addEventListener('hashchange', route);
+setInterval(status, 60000);
+render(); route();
+}
+</script>
 </body>
 </html>
